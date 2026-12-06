@@ -7,7 +7,9 @@ class Uzdevums:
         self.nosaukums = nosaukums
         self.apraksts = apraksts
         self.statuss = statuss
-
+    # Maina uzdevuma aprakstu
+    def mainit_aprakstu(self, jauns_apraksts):
+        self.apraksts = jauns_apraksts
     # Maina uzdevuma statusu
     def mainit_statusu(self, jauns_statuss):
         atlauti_statusi = ["Jauns", "Procesā", "Pabeigts"]
