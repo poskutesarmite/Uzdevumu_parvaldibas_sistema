@@ -1,0 +1,22 @@
+# Importējam uzdevumu saraksta klasi
+from uzdevumu_saraksts import UzdevumuSaraksts
+
+
+# Izveidojam uzdevumu sarakstu
+saraksts = UzdevumuSaraksts()
+
+# Lietotājs ievada uzdevuma nosaukumu
+nosaukums = input("Ievadi uzdevuma nosaukumu: ")
+
+# Lietotājs ievada uzdevuma aprakstu
+apraksts = input("Ievadi uzdevuma aprakstu: ")
+
+# Pievienojam uzdevumu sarakstam
+saraksts.pievienot_uzdevumu(nosaukums, apraksts)
+
+# Parādām pievienotos uzdevumus
+print("\nMani uzdevumi:")
+
+for uzdevums in saraksts.uzdevumi.values():
+    print(uzdevums)
+    print("Apraksts:", uzdevums.apraksts)
