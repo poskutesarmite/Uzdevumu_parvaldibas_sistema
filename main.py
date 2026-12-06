@@ -20,3 +20,9 @@ print("\nMani uzdevumi:")
 for uzdevums in saraksts.uzdevumi.values():
     print(uzdevums)
     print("Apraksts:", uzdevums.apraksts)
+# Parādām uzdevumu statistiku
+aktivi, pabeigti = saraksts.iegut_statistiku()
+
+print("\nUzdevumu statistika:")
+print("Aktīvie uzdevumi:", aktivi)
+print("Pabeigtie uzdevumi:", pabeigti)
