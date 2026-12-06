@@ -28,3 +28,15 @@ class UzdevumuSaraksts:
     # Atrod uzdevumu pēc ID
     def atrast_uzdevumu(self, id):
         return self.uzdevumi.get(id)
+  # Aprēķina aktīvo un pabeigto uzdevumu skaitu
+    def iegut_statistiku(self):
+        aktivi = 0
+        pabeigti = 0
+
+        for uzdevums in self.uzdevumi.values():
+            if uzdevums.statuss == "Pabeigts":
+                pabeigti += 1
+            else:
+                aktivi += 1
+
+        return aktivi, pabeigti
