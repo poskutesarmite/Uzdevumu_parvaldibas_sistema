@@ -4,13 +4,13 @@
 Uzdevumu uzskaites sistēma Python valodā ar datu saglabāšanu JSON formātā un automatizētiem vienībtestiem. Projekta mērķis ir izveidot drošu, ērti lietojamu un pārskatāmu komandrindas sistēmu ikdienas uzdevumu pārvaldīšanai komandas darbā.
 
 ## Komandas dalībnieki un darbu sadalījums
-* **Sarmīte Poškute:**
-  * 2. uzdevums — Uzdevumu aprakstu pievienošana (`feature/uzdevuma-apraksts`).
-  * 4. uzdevums — Aktīvo un izpildīto uzdevumu statistika (`feature/uzdevumu-statistika`).
-* **Guntis Šenvalds:**
+* **1. Guntis Šenvalds (`gsenvalds4D`) — projekta arhitektūra, galvenā funkcionalitāte un testēšana:**
   * 1. uzdevums — UI/UX uzlabojumi un tumšais režīms (*Dark Mode*) (`feature/ui-uzlabojumi`).
   * 3. uzdevums — Dzēsto uzdevumu atjaunošanas (*Undo*) funkcionalitāte (`feature/undo-dzesana`).
-  * **Papildu tehniskie uzlabojumi:** Datu saglabāšana JSON failā, lietotāja ievades kļūdu apstrāde (`try-except`), vienībtesti (`unittest`) un GitHub Actions CI darbplūsma.
+  * **Papildu tehniskie uzlabojumi:** Datu saglabāšana JSON failā, lietotāja ievades kļūdu apstrāde (`try-except`), vienībtesti (`unittest`), GitHub Actions CI darbplūsma un projekta dokumentācija.
+* **2. Sarmīte Poškute (`poskutesarmite`):**
+  * 2. uzdevums — Uzdevumu aprakstu pievienošana (`feature/uzdevuma-apraksts`).
+  * 4. uzdevums — Aktīvo un izpildīto uzdevumu statistika (`feature/uzdevumu-statistika`).
 
 ## Sistēmas funkcijas
 * Uzdevumu pievienošana ar nosaukumu, aprakstu un izpildes termiņu.
@@ -39,7 +39,7 @@ Projektā izmantojam **Gitflow** principus:
 * `feature/<funkcija>` — atsevišķs zars katra komandas dalībnieka uzdevumam un uzlabojumiem.
 
 **Stratēģijas pamatojums:**
-1. Katrs dalībnieks izstrādā savu uzdevumu izolētā `feature` zarā, nesabojājot `main` zara koda integritāti.
+1. Katrs dalībnieks izstrādā savu uzdevumu izolētā `feature` zarā, nesabojot `main` zara koda integritāti.
 2. Kods pirms apvienošanas tiek pārbaudīts ar *Pull Request*, *Code Review* un automātiskajiem vienībtestiem, ļaujot droši atrisināt sapludināšanas konfliktus.
 
 ## Programmas palaišana un testēšana
