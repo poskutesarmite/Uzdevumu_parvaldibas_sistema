@@ -41,3 +41,7 @@ Projektā izmantojam **Gitflow** principus:
 **Stratēģijas pamatojums:**
 1. Katrs dalībnieks izstrādā savu uzdevumu izolētā `feature` zarā, nesabojājot `main` zara koda integritāti.
 2. Kods pirms apvienošanas tiek pārbaudīts ar *Pull Request*, *Code Review* un automātiskajiem vienībtestiem, ļaujot droši atrisināt sapludināšanas konfliktus.
+
+## Programmas palaišana un testēšana
+* **Programmas palaišana:** `python main.py`
+* **Automātisko vienībtestu palaišana:** `python -m unittest discover -v`
