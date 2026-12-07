@@ -1,59 +1,102 @@
-# Importējam uzdevumu saraksta klasi
-from uzdevumu_saraksts import UzdevumuSaraksts
+﻿from uzdevumu_saraksts import UzdevumuSaraksts
 
+DARK_THEME = {
+    "accent": "\033[96m",
+    "text": "\033[97m",
+    "success": "\033[92m",
+    "warn": "\033[93m",
+    "reset": "\033[0m"
+}
 
-# Izveidojam jaunu uzdevumu sarakstu
+LIGHT_THEME = {
+    "accent": "\033[34m",
+    "text": "\033[30m",
+    "success": "\033[32m",
+    "warn": "\033[33m",
+    "reset": "\033[0m"
+}
+
 saraksts = UzdevumuSaraksts()
+dark_mode = True
 
+while True:
+    t = DARK_THEME if dark_mode else LIGHT_THEME
+    rezims = "DARK MODE" if dark_mode else "LIGHT MODE"
 
-# Lietotājs ievada uzdevuma nosaukumu
-nosaukums = input("Ievadi uzdevuma nosaukumu: ")
+    print(f"\n{t['accent']}============================================{t['reset']}")
+    print(f"{t['accent']}  UZDEVUMU PĀRVALDĪBAS SISTĒMA [{rezims}]{t['reset']}")
+    print(f"{t['accent']}============================================{t['reset']}")
+    print("1 - Pievienot jaunu uzdevumu")
+    print("2 - Apskatīt visus uzdevumus un statistiku")
+    print("3 - Mainīt uzdevuma statusu")
+    print("4 - Atjaunot izpildes termiņu")
+    print("5 - Dzēst uzdevumu")
+    print("6 - Atsaukt pēdējo dzēšanu (Undo)")
+    print("7 - Pārslēgt dizaina režīmu (Dark / Light Mode)")
+    print("0 - Iziet")
 
-# Lietotājs ievada uzdevuma aprakstu
-apraksts = input("Ievadi uzdevuma aprakstu: ")
+    darbiba = input(f"\n{t['accent']}Izvēlies darbību: {t['reset']}")
 
-# Pievienojam jaunu uzdevumu sarakstam
-uzdevuma_id = saraksts.pievienot_uzdevumu(nosaukums, apraksts)
+    if darbiba == "1":
+        nosaukums = input("Ievadi uzdevuma nosaukumu: ")
+        apraksts = input("Ievadi uzdevuma aprakstu: ")
+        termins = input("Ievadi izpildes termiņu: ")
+        uid = saraksts.pievienot_uzdevumu(nosaukums, apraksts, termins)
+        print(f"{t['success']}Uzdevums #{uid} veiksmīgi pievienots!{t['reset']}")
 
+    elif darbiba == "2":
+        print(f"\n{t['accent']}--- VISI UZDEVUMI ---{t['reset']}")
+        if not saraksts.uzdevumi:
+            print("Saraksts šobrīd ir tukšs.")
+        for uzdevums in saraksts.uzdevumi.values():
+            print(uzdevums)
+            print(f"   Apraksts: {uzdevums.apraksts}")
 
-# Atrodam pievienoto uzdevumu
-uzdevums = saraksts.atrast_uzdevumu(uzdevuma_id)
+        aktivi, pabeigti = saraksts.iegut_statistiku()
+        print(f"\n{t['accent']}--- STATISTIKA ---{t['reset']}")
+        print(f"Aktīvie uzdevumi: {aktivi} | Pabeigtie uzdevumi: {pabeigti}")
 
-# Lietotājs var mainīt uzdevuma aprakstu
-jauns_apraksts = input("Ievadi jauno uzdevuma aprakstu: ")
-uzdevums.mainit_aprakstu(jauns_apraksts)
+    elif darbiba == "3":
+        uid = int(input("Ievadi uzdevuma ID: "))
+        uzdevums = saraksts.iegut_uzdevumu(uid)
+        if uzdevums:
+            print("1 - Jauns | 2 - Procesā | 3 - Pabeigts")
+            izvele = input("Izvēlies statusu: ")
+            statusi = {"1": "Jauns", "2": "Procesā", "3": "Pabeigts"}
+            if izvele in statusi:
+                uzdevums.mainit_statusu(statusi[izvele])
+                print(f"{t['success']}Statuss atjaunināts!{t['reset']}")
+        else:
+            print(f"{t['warn']}Uzdevums netika atrasts.{t['reset']}")
 
+    elif darbiba == "4":
+        uid = int(input("Ievadi uzdevuma ID: "))
+        uzdevums = saraksts.iegut_uzdevumu(uid)
+        if uzdevums:
+            jauns_termins = input("Ievadi jauno termiņu: ")
+            uzdevums.atjaunot_terminu(jauns_termins)
+            print(f"{t['success']}Termiņš atjaunināts!{t['reset']}")
+        else:
+            print(f"{t['warn']}Uzdevums netika atrasts.{t['reset']}")
 
-# Lietotājs ievada uzdevuma statusu
-print("Izvēlies uzdevuma statusu:")
-print("1 - Jauns")
-print("2 - Procesā")
-print("3 - Pabeigts")
+    elif darbiba == "5":
+        uid = int(input("Dzēšamā uzdevuma ID: "))
+        if saraksts.dzest_uzdevumu(uid):
+            print(f"{t['success']}Uzdevums izdzēsts (var atsaukt ar izvēlni 6).{t['reset']}")
+        else:
+            print(f"{t['warn']}Uzdevums netika atrasts.{t['reset']}")
 
-izvele = input("Ievadi izvēli (1, 2 vai 3): ")
+    elif darbiba == "6":
+        atjaunotais = saraksts.atsaukt_dzesanu()
+        if atjaunotais:
+            print(f"{t['success']}Atjaunots uzdevums: #{atjaunotais.id} {atjaunotais.nosaukums}{t['reset']}")
+        else:
+            print(f"{t['warn']}Nav izdzēstu uzdevumu, ko atsaukt.{t['reset']}")
 
-if izvele == "1":
-    uzdevums.mainit_statusu("Jauns")
-elif izvele == "2":
-    uzdevums.mainit_statusu("Procesā")
-elif izvele == "3":
-    uzdevums.mainit_statusu("Pabeigts")
-else:
-    print("Nepareiza izvēle. Saglabāts statuss: Jauns")
+    elif darbiba == "7":
+        dark_mode = not dark_mode
+        print(f"{t['success']}Dizaina režīms nomainīts!{t['reset']}")
 
-
-# Parādām uzdevumu
-print("\nMani uzdevumi:")
-
-for uzdevums in saraksts.uzdevumi.values():
-    print(uzdevums)
-    print("Apraksts:", uzdevums.apraksts)
-
-
-# Aprēķinām uzdevumu statistiku
-aktivi, pabeigti = saraksts.iegut_statistiku()
-
-# Parādām statistiku
-print("\nUzdevumu statistika:")
-print("Aktīvie uzdevumi:", aktivi)
-print("Pabeigtie uzdevumi:", pabeigti)
+    elif darbiba == "0":
+        print("Programma pabeigta.")
+        break

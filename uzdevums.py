@@ -1,25 +1,26 @@
-# Uzdevuma klase
+﻿# uzdevuma klase
 class Uzdevums:
-
-    # Izveido jaunu uzdevumu
-    def __init__(self, id, nosaukums, apraksts, statuss="Jauns"):
+    # konstruktors
+    def __init__(self, id, nosaukums, apraksts, termins=None):
         self.id = id
         self.nosaukums = nosaukums
         self.apraksts = apraksts
-        self.statuss = statuss
-    # Maina uzdevuma aprakstu
-    def mainit_aprakstu(self, jauns_apraksts):
-        self.apraksts = jauns_apraksts
-    # Maina uzdevuma statusu
-    def mainit_statusu(self, jauns_statuss):
-        atlauti_statusi = ["Jauns", "Procesā", "Pabeigts"]
+        self.termins = termins
+        self.statuss = "Jauns"
 
-        if jauns_statuss in atlauti_statusi:
+    def atjaunot_terminu(self, jauns_termins):
+        self.termins = jauns_termins
+
+    def mainit_statusu(self, jauns_statuss):
+        if jauns_statuss in ["Jauns", "Procesā", "Pabeigts"]:
             self.statuss = jauns_statuss
             return True
+        else:
+            return False
 
-        return False
+    def formatet_statusu(self):
+        ikonas = {"Jauns": "[JAUNS]", "Procesā": "[PROCESĀ]", "Pabeigts": "[PABEIGTS]"}
+        return f"{ikonas.get(self.statuss, '')} {self.statuss}"
 
-    # Parāda uzdevuma informāciju
     def __str__(self):
-        return f"{self.id}: {self.nosaukums} [{self.statuss}]"
+        return f"#{self.id} {self.nosaukums} - {self.formatet_statusu()} (Termiņš: {self.termins or 'Nav norādīts'})"
