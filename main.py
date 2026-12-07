@@ -1,6 +1,5 @@
 ﻿from uzdevumu_saraksts import UzdevumuSaraksts
 
-# ANSI krāsu shēmas Dark Mode un Light Mode režīmiem konsolē
 DARK_THEME = {
     "accent": "\033[96m",
     "text": "\033[97m",
@@ -31,7 +30,9 @@ while True:
     print("2 - Apskatīt visus uzdevumus un statistiku")
     print("3 - Mainīt uzdevuma statusu")
     print("4 - Atjaunot izpildes termiņu")
-    print("5 - Pārslēgt dizaina režīmu (Dark / Light Mode)")
+    print("5 - Dzēst uzdevumu")
+    print("6 - Atsaukt pēdējo dzēšanu (Undo)")
+    print("7 - Pārslēgt dizaina režīmu (Dark / Light Mode)")
     print("0 - Iziet")
 
     darbiba = input(f"\n{t['accent']}Izvēlies darbību: {t['reset']}")
@@ -79,6 +80,20 @@ while True:
             print(f"{t['warn']}Uzdevums netika atrasts.{t['reset']}")
 
     elif darbiba == "5":
+        uid = int(input("Dzēšamā uzdevuma ID: "))
+        if saraksts.dzest_uzdevumu(uid):
+            print(f"{t['success']}Uzdevums izdzēsts (var atsaukt ar izvēlni 6).{t['reset']}")
+        else:
+            print(f"{t['warn']}Uzdevums netika atrasts.{t['reset']}")
+
+    elif darbiba == "6":
+        atjaunotais = saraksts.atsaukt_dzesanu()
+        if atjaunotais:
+            print(f"{t['success']}Atjaunots uzdevums: #{atjaunotais.id} {atjaunotais.nosaukums}{t['reset']}")
+        else:
+            print(f"{t['warn']}Nav izdzēstu uzdevumu, ko atsaukt.{t['reset']}")
+
+    elif darbiba == "7":
         dark_mode = not dark_mode
         print(f"{t['success']}Dizaina režīms nomainīts!{t['reset']}")
 
