@@ -1,59 +1,39 @@
-# Importējam uzdevumu saraksta klasi
-from uzdevumu_saraksts import UzdevumuSaraksts
+﻿from uzdevumu_saraksts import UzdevumuSaraksts
 
-
-# Izveidojam jaunu uzdevumu sarakstu
 saraksts = UzdevumuSaraksts()
 
+while True:
+    print("\n--- UZDEVUMU PĀRVALDĪBAS SISTĒMA ---")
+    print("1 - Pievienot uzdevumu")
+    print("2 - Apskatīt uzdevumus un statistiku")
+    print("3 - Dzēst uzdevumu")
+    print("4 - Atsaukt pēdējo dzēšanu (Undo)")
+    print("0 - Iziet")
 
-# Lietotājs ievada uzdevuma nosaukumu
-nosaukums = input("Ievadi uzdevuma nosaukumu: ")
+    darbiba = input("Izvēlies darbību: ")
 
-# Lietotājs ievada uzdevuma aprakstu
-apraksts = input("Ievadi uzdevuma aprakstu: ")
-
-# Pievienojam jaunu uzdevumu sarakstam
-uzdevuma_id = saraksts.pievienot_uzdevumu(nosaukums, apraksts)
-
-
-# Atrodam pievienoto uzdevumu
-uzdevums = saraksts.atrast_uzdevumu(uzdevuma_id)
-
-# Lietotājs var mainīt uzdevuma aprakstu
-jauns_apraksts = input("Ievadi jauno uzdevuma aprakstu: ")
-uzdevums.mainit_aprakstu(jauns_apraksts)
-
-
-# Lietotājs ievada uzdevuma statusu
-print("Izvēlies uzdevuma statusu:")
-print("1 - Jauns")
-print("2 - Procesā")
-print("3 - Pabeigts")
-
-izvele = input("Ievadi izvēli (1, 2 vai 3): ")
-
-if izvele == "1":
-    uzdevums.mainit_statusu("Jauns")
-elif izvele == "2":
-    uzdevums.mainit_statusu("Procesā")
-elif izvele == "3":
-    uzdevums.mainit_statusu("Pabeigts")
-else:
-    print("Nepareiza izvēle. Saglabāts statuss: Jauns")
-
-
-# Parādām uzdevumu
-print("\nMani uzdevumi:")
-
-for uzdevums in saraksts.uzdevumi.values():
-    print(uzdevums)
-    print("Apraksts:", uzdevums.apraksts)
-
-
-# Aprēķinām uzdevumu statistiku
-aktivi, pabeigti = saraksts.iegut_statistiku()
-
-# Parādām statistiku
-print("\nUzdevumu statistika:")
-print("Aktīvie uzdevumi:", aktivi)
-print("Pabeigtie uzdevumi:", pabeigti)
+    if darbiba == "1":
+        nosaukums = input("Nosaukums: ")
+        apraksts = input("Apraksts: ")
+        termins = input("Termiņš: ")
+        uid = saraksts.pievienot_uzdevumu(nosaukums, apraksts, termins)
+        print(f"Uzdevums #{uid} pievienots.")
+    elif darbiba == "2":
+        for u in saraksts.uzdevumi.values():
+            print(u, "-", u.apraksts)
+        aktivi, pabeigti = saraksts.iegut_statistiku()
+        print(f"Aktīvie: {aktivi} | Pabeigtie: {pabeigti}")
+    elif darbiba == "3":
+        uid = int(input("Dzēšamā uzdevuma ID: "))
+        if saraksts.dzest_uzdevumu(uid):
+            print("Uzdevums izdzēsts (var atsaukt ar izvēlni 4).")
+        else:
+            print("Uzdevums nav atrasts.")
+    elif darbiba == "4":
+        atjaunotais = saraksts.atsaukt_dzesanu()
+        if atjaunotais:
+            print(f"Atjaunots uzdevums: #{atjaunotais.id} {atjaunotais.nosaukums}")
+        else:
+            print("Nav izdzēstu uzdevumu, ko atsaukt.")
+    elif darbiba == "0":
+        break
