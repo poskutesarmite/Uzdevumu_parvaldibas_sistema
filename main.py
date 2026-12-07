@@ -45,11 +45,14 @@ while True:
     darbiba = input(f"\n{t['accent']}Izvēlies darbību: {t['reset']}")
 
     if darbiba == "1":
-        nosaukums = input("Ievadi uzdevuma nosaukumu: ")
+        nosaukums = input("Ievadi uzdevuma nosaukumu: ").strip()
+        if not nosaukums:
+            print(f"{t['warn']}Uzdevuma nosaukums nevar būt tukšs!{t['reset']}")
+            continue
         apraksts = input("Ievadi uzdevuma aprakstu: ")
         termins = input("Ievadi izpildes termiņu: ")
         uid = saraksts.pievienot_uzdevumu(nosaukums, apraksts, termins)
-        print(f"{t['success']}Uzdevums #{uid} veiksmīgi pievienots!{t['reset']}")
+        print(f"{t['success']}Uzdevums #{uid} veiksmīgi pievienots un saglabāts!{t['reset']}")
 
     elif darbiba == "2":
         print(f"\n{t['accent']}--- VISI UZDEVUMI ---{t['reset']}")
@@ -66,14 +69,12 @@ while True:
     elif darbiba == "3":
         uid = nolasit_id("Ievadi uzdevuma ID: ", t['warn'], t['reset'])
         if uid is not None:
-            uzdevums = saraksts.iegut_uzdevumu(uid)
-            if uzdevums:
+            if saraksts.iegut_uzdevumu(uid):
                 print("1 - Jauns | 2 - Procesā | 3 - Pabeigts")
                 izvele = input("Izvēlies statusu: ")
                 statusi = {"1": "Jauns", "2": "Procesā", "3": "Pabeigts"}
-                if izvele in statusi:
-                    uzdevums.mainit_statusu(statusi[izvele])
-                    print(f"{t['success']}Statuss atjaunināts!{t['reset']}")
+                if izvele in statusi and saraksts.mainit_uzdevuma_statusu(uid, statusi[izvele]):
+                    print(f"{t['success']}Statuss atjaunināts un saglabāts!{t['reset']}")
                 else:
                     print(f"{t['warn']}Nederīga statusa izvēle.{t['reset']}")
             else:
@@ -82,11 +83,10 @@ while True:
     elif darbiba == "4":
         uid = nolasit_id("Ievadi uzdevuma ID: ", t['warn'], t['reset'])
         if uid is not None:
-            uzdevums = saraksts.iegut_uzdevumu(uid)
-            if uzdevums:
+            if saraksts.iegut_uzdevumu(uid):
                 jauns_termins = input("Ievadi jauno termiņu: ")
-                uzdevums.atjaunot_terminu(jauns_termins)
-                print(f"{t['success']}Termiņš atjaunināts!{t['reset']}")
+                saraksts.atjaunot_uzdevuma_terminu(uid, jauns_termins)
+                print(f"{t['success']}Termiņš atjaunināts un saglabāts!{t['reset']}")
             else:
                 print(f"{t['warn']}Uzdevums netika atrasts.{t['reset']}")
 
